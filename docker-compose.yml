@@ -1,0 +1,18 @@
+services:
+  voice-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTHON_VERSION: 3.11.6
+    image: acmevoice-acmeqa
+    container_name: acmevoice-acmeqa
+    ports:
+      - "8091:8091"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FLASK_PORT=8091
+      - LIVEKIT_API_KEY=${LIVEKIT_API_KEY}
+      - LIVEKIT_API_SECRET=${LIVEKIT_API_SECRET}
+    user: "10001"
